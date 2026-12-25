@@ -1,0 +1,12 @@
+pull_request,state_2026_12_25,source_branch,source_commit,upstream_at_check
+https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/84,merged,fix/fold-join-switches,6eead77a618220118da0238b43fcbcb78878250f,945ebefcd1e80b82db438202e732953eb9eeeb49
+https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/85,merged,fix/buffer-lifetime,7afc82db4704dabe52bd00b4423093314aca78ba,945ebefcd1e80b82db438202e732953eb9eeeb49
+https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/86,merged,fix/texture-shape,d51ead40357bc8360d745501eaa7c483f7e5dc89,945ebefcd1e80b82db438202e732953eb9eeeb49
+https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/87,merged,fix/nocopy-arguments,e5c079d770e640de5c57054fb948d29e60946c13,945ebefcd1e80b82db438202e732953eb9eeeb49
+https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/88,merged,fix/jbr-mask-tile,7d5be055c7d7aa924f11059e1c08b7d638a12973,945ebefcd1e80b82db438202e732953eb9eeeb49
+https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/90,open,fix/indirect-opaque-dead-stores,666e22304b5c1536cf19c5116219c68dafbd1495,1dbd9aabf4a3f08a1ffc90e933be6bad471ecfdf
+https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/91,open,fix/compute-srgb-views,b19cf9477bc4341e89edec7244eeb9b63f252f44,1dbd9aabf4a3f08a1ffc90e933be6bad471ecfdf
+https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/92,open,perf/partial-page-last-row,3e665f629714d59b2933a8ce83daf80aa9fd00a5,1dbd9aabf4a3f08a1ffc90e933be6bad471ecfdf
+https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/93,open,perf/nir-store-chains,78f0045e92a3b8600074d4b48d74d5223dfe9501,1dbd9aabf4a3f08a1ffc90e933be6bad471ecfdf
+https://github.com/mickys/nvenc/pull/5,open,fix/partial-decoder-open,c01b54166b331016ccb436ad8ae6c8d4f621e49b,90d1d6a291fac6e7bccd5689b5a04971fe46d214
+https://github.com/mickys/nvenc/pull/6,open,fix/av1-session-scratch,7bec9eb8cdebda481a203672c062a40d05180879,90d1d6a291fac6e7bccd5689b5a04971fe46d214

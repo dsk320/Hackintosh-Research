@@ -1,0 +1,13 @@
+block,channels,mismatch_arm,mismatch_nearest_vs_arm,mismatch_gpu_vs_nearest,disagreements_among_five,max_abs_arm
+part1-1,64,0,0,0,0,0
+part1-2,64,7,6,1,0,1
+part1-3,64,9,9,0,0,1
+part2-1,64,0,0,0,0,0
+part2-2,64,4,4,0,0,1
+part2-3,64,4,4,0,0,1
+part3-1,64,10,7,7,0,1
+part3-2,64,7,6,3,0,1
+part3-3,64,4,2,2,0,1
+part4-1,64,6,6,0,0,1
+part4-2,64,2,2,0,0,1
+part4-3,64,4,6,2,0,1

@@ -1,0 +1,90 @@
+"""Offline smoke tests for the experiment archive. Uses only Python 3.9+."""
+import csv
+import re
+import runpy
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parent
+GPU = ROOT / "macOS-NVIDIA-GPU-Lab"
+P360 = ROOT / "ThinkStation-P360-Hackintosh"
+ENGINE = ROOT / "UnrealEngine-NVIDIA-macOS"
+DRIVER = ROOT / "nvidia-macos-driver-nvk"
+
+
+def check(condition, label):
+    if not condition:
+        raise ValueError(label)
+
+
+def check_links():
+    docs = [ROOT / "README.md", DRIVER / "README.md"]
+    for folder in (P360, ENGINE, GPU):
+        docs.extend(sorted(folder.rglob("*.md")))
+    local = 0
+    for doc in docs:
+        text = doc.read_text(encoding="utf-8")
+        for url in re.findall(r"\]\(([^)\n]+)\)", text):
+            parts = urlsplit(url)
+            if parts.scheme == "https" and parts.netloc:
+                continue
+            target = (doc.parent / unquote(parts.path)).resolve() if parts.path else doc
+            check(target.is_relative_to(ROOT) and target.exists(), f"{doc.name} broken link {url}")
+            if parts.fragment:
+                body = target.read_text(encoding="utf-8")
+                headings = re.findall(r"^#+\s+(.+)$", body, flags=re.MULTILINE)
+                check(unquote(parts.fragment) in headings, f"missing heading {url}")
+            local += 1
+    print(f"Checked {len(docs)} documents and {local} local links", flush=True)
+
+
+def check_hardware_examples():
+    example = runpy.run_path(str(P360 / "check_map.py"))
+    ports = re.findall(r"\b(?:HS|SS)[0-9]{2}\b",
+                       "\n".join(line for line in (P360 / "usb.md").read_text(encoding="utf-8").splitlines()
+                                 if line.startswith("| ")))
+    check(len(ports) == len(set(ports)) == 15, "USB port count")
+    fixture_ports = dict.fromkeys(ports, {})
+    fixture = {"IOKitPersonalities": {"test": {"IOProviderMergeProperties": {"ports": fixture_ports}}}}
+    check(list(example["inspect"](fixture)) == [(15, [], [], 0)], "USB map")
+    fixture_ports.pop("HS08")
+    fixture_ports["SS99"] = {}
+    check(list(example["inspect"](fixture)) == [(15, ["HS08"], ["SS99"], 0)], "USB mismatch")
+    text = (P360 / "display.md").read_text(encoding="utf-8")
+    modes = re.findall(r"\| (\d+) × (\d+) (普通|HiDPI) \| (\d+) × (\d+) \| ([\d.]+)× \| ([\d.]+)%", text)
+    check(len(modes) == 4, "display mode count")
+    for w, h, mode, px, py, ratio, scale in modes:
+        factor = 2 if mode == "HiDPI" else 1
+        check((int(w)*factor, int(h)*factor) == (int(px), int(py)), "display scale")
+        check(abs(int(px)*int(py)/(2560*1440) - float(ratio)) < 0.005, "pixel ratio")
+        check(abs(256000/int(w) - float(scale)) < 0.05, "linear UI ratio")
+
+
+def check_reviews():
+    with (DRIVER / "reviews.csv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    check(len(rows) == len({r["pull_request"] for r in rows}) == 11, "review count")
+    text = (DRIVER / "README.md").read_text(encoding="utf-8")
+    for row in rows:
+        check("(" + row["pull_request"] + ")" in text, row["pull_request"])
+        for key in ("source_commit", "upstream_at_check"):
+            check(re.fullmatch("[0-9a-f]{40}", row[key]), key)
+
+
+def run(directory, *argv):
+    subprocess.run([sys.executable, "-B", *argv], cwd=directory, check=True)
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        sys.exit("Run without -O so that assertions remain enabled.")
+    check_links()
+    check_hardware_examples()
+    check_reviews()
+    run(GPU / "data", "recalculate.py")
+    run(GPU / "simulator", "verify.py")
+    run(GPU / "upload", "verify.py")
+    run(ENGINE, "frames.py", "--summary", "measurements.csv")
+    print("PASS. Offline checks only. Hardware and upstream CI are separate.")

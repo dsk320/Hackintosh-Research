@@ -1,0 +1,3 @@
+[submodule "highdelay-fork"]
+    path = nvidia-macos-driver-nvk/fork
+    url = https://github.com/dsk320/nvidia-macos-driver-nvk.git
