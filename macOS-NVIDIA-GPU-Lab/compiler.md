@@ -12,6 +12,8 @@
 - [独立的五项回归测试](https://github.com/dsk320/nvidia-macos-driver-nvk/blob/666e22304b5c1536cf19c5116219c68dafbd1495/translator/translator/tests/opaque_dead_stores.rs)在 `translator/translator` 中运行 `cargo test --test opaque_dead_stores`。将相同测试放回上游基线，两项失败。候选五项通过。因独立锁文件需要更新，两边都在隔离目录离线解析依赖，未提交锁文件。
 - 另六组相邻测试两边均 27 通过、1 失败，剩下的是 `argument_buffer_wrapped_resource` 的平面 C 数组断言。该投稿分支未做浏览器现场验证。
 
+12 月 28 日扩大到 12 个 Rust 测试目标。基线 52/56，投稿版 54/56。扩大检查范围后另外观察到一项样本数量断言失败，两边均存在。[复测条件和逐项结果](../nvidia-macos-driver-nvk/host-20261228.md)
+
 ## 长写入序列为什么拖慢编译
 
 顺序初始化数组上千个不同元素时，消除无效写入与变量复制传播可能在每次访问中检查大量旧候选。用 128 到 8192 个独立写入逐级扩展，分开记录两个优化过程花费的 CPU 时间。

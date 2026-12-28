@@ -9,6 +9,8 @@
 | [UnrealEngine-NVIDIA-macOS](UnrealEngine-NVIDIA-macOS/) | [方向光性能与纹理绑定](UnrealEngine-NVIDIA-macOS/rendering.md)、[Intel 版启动崩溃记录](UnrealEngine-NVIDIA-macOS/startup.md)、启动与计时工具 |
 | [nvidia-macos-driver-nvk](nvidia-macos-driver-nvk/) | [dsk320 的独立 GitHub Fork](https://github.com/dsk320/nvidia-macos-driver-nvk)、补丁分支及上游审阅记录 |
 
+[12 月 28 日跟进 · 两次 GitHub 检查取消后，如何本地复测 #90 和 #92](nvidia-macos-driver-nvk/host-20261228.md)
+
 ## 最值得复查的结果
 
 - **UE 方向光**　同机小关卡中，延迟渲染从约 1.76 FPS 到 92.08 FPS。保留动态阴影，未由此推算大型项目性能。[已合并的翻译器修复](https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/84)

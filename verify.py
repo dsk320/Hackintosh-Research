@@ -20,7 +20,7 @@ def check(condition, label):
 
 
 def check_links():
-    docs = [ROOT / "README.md", DRIVER / "README.md"]
+    docs = [ROOT / "README.md", *sorted(DRIVER.glob("*.md"))]
     for folder in (P360, ENGINE, GPU):
         docs.extend(sorted(folder.rglob("*.md")))
     local = 0
@@ -73,6 +73,21 @@ def check_reviews():
             check(re.fullmatch("[0-9a-f]{40}", row[key]), key)
 
 
+def check_rust_cases():
+    with (DRIVER / "rust-90.csv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    check(len(rows) == len({(r["target"], r["case"]) for r in rows}) == 56, "Rust cases")
+    check(len({r["target"] for r in rows}) == 12, "Rust targets")
+    states = [(r["upstream"], r["pr90"]) for r in rows]
+    check(states.count(("ok", "ok")) == 52 and states.count(("FAILED", "FAILED")) == 2,
+          "unchanged Rust results")
+    improved = {r["case"] for r in rows if r["upstream"] == "FAILED" and r["pr90"] == "ok"}
+    check(improved == {"a_store_without_any_forwarded_load_can_be_dead",
+                       "forward_nested_handles_without_materializing_a_buffer_address"}, "Rust improvements")
+    target = [r for r in rows if r["target"] == "opaque_dead_stores"]
+    check(len(target) == 5 and all(r["pr90"] == "ok" for r in target), "targeted regressions")
+
+
 def run(directory, *argv):
     subprocess.run([sys.executable, "-B", *argv], cwd=directory, check=True)
 
@@ -83,6 +98,7 @@ if __name__ == "__main__":
     check_links()
     check_hardware_examples()
     check_reviews()
+    check_rust_cases()
     run(GPU / "data", "recalculate.py")
     run(GPU / "simulator", "verify.py")
     run(GPU / "upload", "verify.py")
