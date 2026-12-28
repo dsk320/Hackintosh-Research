@@ -10,6 +10,7 @@ import tempfile
 
 BASE = "1dbd9aabf4a3f08a1ffc90e933be6bad471ecfdf"
 VULKAN = "c46850864f4661461b0f6cb9922c058ffea4915e"
+COMBINED = "c389b6846280c4a698c18628f4845d8fa38c71a1"
 HEADS = {
     "90": ("666e22304b5c1536cf19c5116219c68dafbd1495", "05ea766dfea8953ae5c249112d7a91b0724e6ea6"),
     "92": ("3e665f629714d59b2933a8ce83daf80aa9fd00a5", "250c685aad02e807ea5a0c50e70a49a4e16ef0b3"),
@@ -34,9 +35,13 @@ def check_checkout(repo):
 def inspect(number, driver, headers):
     check_checkout(driver)
     check_checkout(headers)
-    head, tree = HEADS[number]
     require(git(driver, "rev-parse", "--is-shallow-repository") == "false", "full driver history required")
-    require(git(driver, "show", "-s", "--format=%P", "HEAD").split() == [BASE, head], "wrong merge parents")
+    if number == "combined":
+        # The local merge commits are disposable. Verify the full pinned source tree.
+        tree = COMBINED
+    else:
+        head, tree = HEADS[number]
+        require(git(driver, "show", "-s", "--format=%P", "HEAD").split() == [BASE, head], "wrong merge parents")
     require(git(driver, "rev-parse", "HEAD^{tree}") == tree, "wrong merge tree")
     require(git(headers, "rev-parse", "HEAD") == VULKAN, "wrong Vulkan headers")
     workflow = (driver / ".github/workflows/tests.yml").read_text(encoding="utf-8")
@@ -82,14 +87,15 @@ def run(driver, headers, suite):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pr", choices=HEADS)
+    parser.add_argument("pr", choices=(*HEADS, "combined"))
     parser.add_argument("driver", type=Path)
     parser.add_argument("headers", type=Path)
     parser.add_argument("--run", action="store_true", help="execute trusted checkout's host tests")
     args = parser.parse_args()
     driver, headers = args.driver.resolve(), args.headers.resolve()
     suite = inspect(args.pr, driver, headers)
-    print(f"PR {args.pr} matches. 76 host tests, two rotation scripts and one provider suite.", flush=True)
+    label = "Combined tree" if args.pr == "combined" else f"PR {args.pr}"
+    print(f"{label} matches. 76 host tests, two rotation scripts and one provider suite.", flush=True)
     if args.run:
         run(driver, headers, suite)
         print("Local host tests passed.")

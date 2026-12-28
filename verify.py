@@ -4,6 +4,8 @@ import re
 import runpy
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -19,25 +21,127 @@ def check(condition, label):
         raise ValueError(label)
 
 
+def prose(doc):
+    text = doc.read_text(encoding="utf-8")
+    return re.sub(r"^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?^ {0,3}\1[ \t]*$", "", text,
+                  flags=re.MULTILINE | re.DOTALL)
+
+
+class PageLinks(HTMLParser):
+    def __init__(self, text):
+        super().__init__()
+        self.urls = re.findall(r"\]\(([^)\n]+)\)", text)
+        self.images = set(re.findall(r"!\[[^\]]*\]\(([^)\n]+)\)", text))
+        self.feed(text)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "a" and "href" in values:
+            self.urls.append(values["href"])
+        if tag == "img":
+            check(values.get("alt"), "missing image description")
+            self.urls.append(values["src"])
+            self.images.add(values["src"])
+        if tag == "source":
+            for candidate in values["srcset"].split(","):
+                url = candidate.split()[0]
+                self.urls.append(url)
+                self.images.add(url)
+
+
+def check_figures(used):
+    figures = set((GPU / "figures").glob("*.svg"))
+    translations = {p: p.with_name(p.name.replace("-en", "")) for p in figures if "-en" in p.stem}
+    check(translations and set(translations.values()) <= figures, "missing chart translations")
+    for page, excluded in (("README.md", translations.keys()), ("README.en.md", translations.values())):
+        expected = figures - set(excluded)
+        check(used.get(page) == expected, f"{page} missing or incorrect images")
+    for path in figures:
+        root = ET.parse(path).getroot()
+        check(root.tag == "{http://www.w3.org/2000/svg}svg", path.name)
+        ids, refs = set(), set()
+        for element in root.iter():
+            if "id" in element.attrib:
+                key = element.get("id")
+                check(key not in ids, f"{path.name} duplicate id {key}")
+                ids.add(key)
+            for name, value in element.attrib.items():
+                if name.endswith("href"):
+                    check(value.startswith("#"), f"{path.name} external reference")
+                    refs.add(value[1:])
+                refs.update(re.findall(r"url\(#([^)]+)\)", value))
+        check(refs <= ids and {"title", "desc"} <= ids, f"{path.name} SVG references")
+    print(f"Verified {len(figures)} homepage illustrations and badges")
+
+
 def check_links():
-    docs = [ROOT / "README.md", *sorted(DRIVER.glob("*.md"))]
+    docs = [*sorted(ROOT.glob("*.md")), *sorted(DRIVER.glob("*.md"))]
     for folder in (P360, ENGINE, GPU):
         docs.extend(sorted(folder.rglob("*.md")))
-    local = 0
+    local, used = 0, {}
     for doc in docs:
-        text = doc.read_text(encoding="utf-8")
-        for url in re.findall(r"\]\(([^)\n]+)\)", text):
+        links = PageLinks(prose(doc))
+        if doc in (ROOT / "README.md", ROOT / "README.en.md"):
+            used[doc.name] = {(ROOT / unquote(url)).resolve() for url in links.images}
+        for url in links.urls:
             parts = urlsplit(url)
             if parts.scheme == "https" and parts.netloc:
                 continue
+            check(url and not parts.scheme and not parts.netloc, f"{doc.name} invalid URL {url}")
             target = (doc.parent / unquote(parts.path)).resolve() if parts.path else doc
             check(target.is_relative_to(ROOT) and target.exists(), f"{doc.name} broken link {url}")
             if parts.fragment:
-                body = target.read_text(encoding="utf-8")
-                headings = re.findall(r"^#+\s+(.+)$", body, flags=re.MULTILINE)
-                check(unquote(parts.fragment) in headings, f"missing heading {url}")
+                body = prose(target / "README.md" if target.is_dir() else target)
+                headings = re.findall(r"^#+[ \t]+(.+)$", body, flags=re.MULTILINE)
+                slugs = {re.sub(r"[^\w -]", "", h.lower().strip()).replace(" ", "-") for h in headings}
+                check(unquote(parts.fragment) in slugs, f"{doc.name} missing heading {url}")
             local += 1
     print(f"Checked {len(docs)} documents and {local} local links", flush=True)
+    check_figures(used)
+
+
+def check_compatibility():
+    states = {"实机正常": "Working", "有条件": "Conditional",
+              "存在问题": "Known issue", "未验证": "Unverified"}
+
+    def rows(filename):
+        results = []
+        for line in prose(ROOT / filename).splitlines():
+            if line.startswith("| ["):
+                cells = [cell.strip() for cell in line.strip("|").split("|")]
+                links = re.findall(r"\]\(([^)\n]+)\)", line)
+                check(len(cells) == 3 and links, f"{filename} malformed row {line}")
+                status = states.get(cells[1]) if filename == "COMPATIBILITY.md" else cells[1]
+                check(status in states.values(), f"{filename} unknown status {cells[1]}")
+                results.append((status, links))
+        return results
+
+    zh, en = rows("COMPATIBILITY.md"), rows("COMPATIBILITY.en.md")
+    check(zh and len(zh) == len(en), "compatibility row count")
+    for i, (left, right) in enumerate(zip(zh, en), 1):
+        check(left == right, f"compatibility row {i} status or evidence mismatch")
+    print(f"Matched {len(zh)} compatibility rows in both languages")
+
+
+def check_reproduction():
+    # Different prose is expected. Commands and machine output should match.
+    def blocks(path):
+        body = path.read_text(encoding="utf-8")
+        code = re.findall(r"^```(sh|text)\n(.*?)^```$", body, re.MULTILINE | re.DOTALL)
+        return [(lang, block) for lang, block in code
+                if lang == "sh" or block.startswith(("driver:", "direct pending="))]
+
+    zh = blocks(DRIVER / "REPRODUCE.md")
+    en = blocks(DRIVER / "REPRODUCE.en.md")
+    check(zh and zh == en, "reproduction commands or expected output differ")
+    steps = [block for lang, block in zh if lang == "sh"]
+    pins = runpy.run_path(str(DRIVER / "host_replay.py"))
+    merge = runpy.run_path(str(DRIVER / "merge_orders.py"))
+    _, _, tree = merge["snapshots"]("driver")
+    check(tree == pins["COMBINED"] and any(tree in block for _, block in zh), "driver source tree")
+    check(any(pins["VULKAN"] in step for step in steps), "Vulkan headers in guide")
+    print(f"Matched {len(steps)} shell blocks and pinned inputs in both reproduction guides")
 
 
 def check_hardware_examples():
@@ -137,6 +241,8 @@ if __name__ == "__main__":
     if not __debug__:
         sys.exit("Run without -O so that assertions remain enabled.")
     check_links()
+    check_compatibility()
+    check_reproduction()
     check_hardware_examples()
     check_reviews()
     check_rust_cases()

@@ -1,5 +1,7 @@
 # HighDelay Fork 与补丁审阅地图
 
+[中文复现指南](REPRODUCE.md) · [English reproduction guide](REPRODUCE.en.md) · [兼容性清单](../COMPATIBILITY.md) · [研究首页](../README.md)
+
 [打开 dsk320 的 Fork](https://github.com/dsk320/nvidia-macos-driver-nvk) · [HighDelay 上游](https://github.com/HighDelay/nvidia-macos-driver-nvk) · [NullMoth 源项目](https://github.com/nullmoth/nvidia-macos-driver) · [本机研究时间线](../macOS-NVIDIA-GPU-Lab/history.md)
 
 **从 PR 看代码，从时间线看实机经历。** 同一天的本地版可能含有多个第三方移植、调试代码和未提交实验。下面只跟踪 dsk320 提交的独立改动。状态截取于 2026-12-25，后续审阅与修订以 PR 链接为准。

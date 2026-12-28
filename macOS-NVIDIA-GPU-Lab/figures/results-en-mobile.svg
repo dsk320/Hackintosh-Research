@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="694" viewBox="0 0 606 694" role="img" aria-labelledby="title desc">
+<title id="title">Two independent comparisons of lighting and texture uploads</title>
+<desc id="desc">UE at a fixed viewpoint rose from 1.76 to 92.075 FPS. Median upload and copy time per BGRA8 update fell from 51.42 to 3.16 ms. Full scales are 100 FPS and 60 ms respectively.</desc>
+<g transform="translate(0 0)" font-family="Arial, Helvetica, 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Noto Sans CJK SC', sans-serif">
+  <rect width="606" height="337" fill="#0e2032" rx="19"/>
+  <rect x="1" y="1" width="604" height="335" fill="none" stroke="#2e465b" stroke-width="2" rx="18"/>
+  <text x="32" y="51" font-size="29" fill="#f1f7fd" font-weight="700">UE 5.7.4  ·  Directional light</text>
+  <text x="32" y="92" font-size="22" fill="#b8cddd">Average FPS  ↑  Higher is better</text>
+  <path d="M32 117H574" stroke="#30475a" stroke-width="1.6"/>
+  <g transform="translate(32 140)">
+    <text y="26" fill="#d5e2f0" font-size="23">Before</text>
+    <text x="542" y="27" fill="#ffb578" text-anchor="end" font-weight="700" font-size="33">1.76</text>
+    <rect y="44" width="542" height="18" rx="4" fill="#243d51"/>
+    <rect y="44" width="9.539" height="18" rx="4" fill="#ffb578"/>
+  </g>
+  <g transform="translate(32 234)">
+    <text y="26" fill="#d5e2f0" font-size="23">After</text>
+    <text x="542" y="27" fill="#52e5c1" text-anchor="end" font-weight="700" font-size="33">92.075</text>
+    <rect y="44" width="542" height="18" rx="4" fill="#243d51"/>
+    <rect y="44" width="499.047" height="18" rx="4" fill="#52e5c1"/>
+  </g>
+</g>
+<g transform="translate(0 357)" font-family="Arial, Helvetica, 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Noto Sans CJK SC', sans-serif">
+  <rect width="606" height="337" fill="#0e2032" rx="19"/>
+  <rect x="1" y="1" width="604" height="335" fill="none" stroke="#2e465b" stroke-width="2" rx="18"/>
+  <text x="32" y="51" font-size="29" fill="#f1f7fd" font-weight="700">4267 × 2439  ·  BGRA8</text>
+  <text x="32" y="92" font-size="22" fill="#b8cddd">Median upload + copy (ms)  ↓  Lower is better</text>
+  <path d="M32 117H574" stroke="#30475a" stroke-width="1.6"/>
+  <g transform="translate(32 140)">
+    <text y="26" fill="#d5e2f0" font-size="23">Before</text>
+    <text x="542" y="27" fill="#ffb578" text-anchor="end" font-weight="700" font-size="33">51.42</text>
+    <rect y="44" width="542" height="18" rx="4" fill="#243d51"/>
+    <rect y="44" width="464.503" height="18" rx="4" fill="#ffb578"/>
+  </g>
+  <g transform="translate(32 234)">
+    <text y="26" fill="#d5e2f0" font-size="23">After</text>
+    <text x="542" y="27" fill="#52e5c1" text-anchor="end" font-weight="700" font-size="33">3.16</text>
+    <rect y="44" width="542" height="18" rx="4" fill="#243d51"/>
+    <rect y="44" width="28.503" height="18" rx="4" fill="#52e5c1"/>
+  </g>
+</g>
+</svg>

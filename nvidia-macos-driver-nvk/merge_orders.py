@@ -1,4 +1,4 @@
-"""Check the Dec 25 snapshots in a disposable bare repo. No checkout or fetch."""
+"""Check the Dec 25 snapshots in a disposable bare repo. Optional export, no fetch."""
 import argparse
 import csv
 import itertools
@@ -44,7 +44,7 @@ def snapshots(group):
     return base, tips, expected
 
 
-def check(group, source, repo):
+def check(group, source, repo, export=None):
     base, tips, expected = snapshots(group)
     run(repo, "init", "--quiet", "--bare", "--template=")
     # Share committed objects read-only. Keep generated trees and commits temporary.
@@ -81,6 +81,20 @@ def check(group, source, repo):
     actual = trees[frozenset(tips)]
     if actual != expected:
         raise SystemExit(f"Tree mismatch: {actual} vs {expected}")
+    if export is not None:
+        # Export an independent checkout. No remote, shared object store or input changes.
+        if export == source or source in export.parents:
+            raise SystemExit("Choose an output outside the source repository")
+        if export.is_symlink() or export.exists():
+            raise SystemExit("Export requires a new directory")
+        export.mkdir(mode=0o700)
+        run(repo, "update-ref", "refs/heads/lab", commits[tuple(tips)])
+        run(export, "init", "--quiet", "--template=")
+        run(export, "fetch", "--quiet", "--no-tags", str(repo), "refs/heads/lab")
+        run(export, "checkout", "--quiet", "--detach", "FETCH_HEAD")
+        if run(export, "rev-parse", "HEAD^{tree}") != expected:
+            raise SystemExit("Unexpected tree in exported checkout")
+        print(f"Exported verified tree to {export}")
     paths = run(repo, "diff", "--name-only", base, actual).splitlines()
     print(f"{group}: {total} orders, {len(commits)-1} prefixes, "
           f"{len(trees)} subsets, {len(paths)} changed paths, tree {actual}")
@@ -90,6 +104,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("group", choices=SETS)
     parser.add_argument("source", type=Path, help="local Git repository with pinned commits")
+    parser.add_argument("--export", type=Path, metavar="NEW_DIRECTORY",
+                        help="create a separate detached checkout in a new directory")
     args = parser.parse_args()
+    if args.export is not None:
+        if args.export.is_symlink():
+            parser.error("Export requires a new directory")
+        args.export = args.export.resolve()
     with tempfile.TemporaryDirectory() as d:
-        check(args.group, args.source.resolve(), Path(d))
+        check(args.group, args.source.resolve(), Path(d), args.export)

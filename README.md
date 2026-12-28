@@ -8,6 +8,8 @@
   <a href="ThinkStation-P360-Hackintosh/storage.md"><img src="macOS-NVIDIA-GPU-Lab/figures/badge-os.svg" alt="Intel macOS 15.8.4"></a>
 </p>
 
+**中文 · [English](README.en.md)**　|　[兼容性清单](COMPATIBILITY.md) · [驱动复现指南](nvidia-macos-driver-nvk/REPRODUCE.md)
+
 # ThinkStation P360 上的 macOS 研究
 
 为什么开着方向光，虚幻编辑器就只剩不到 2 FPS？为什么一张尺寸更小的图，上传反而慢了十几倍？这里记录了在同一台 RTX 3080 工作站上，从复现问题、修改驱动到验证补丁的过程。
@@ -21,13 +23,15 @@
   <img width="100%" src="macOS-NVIDIA-GPU-Lab/figures/results.svg" alt="UE 方向光修复前后平均帧率为 1.76 和 92.075 FPS。BGRA8 单图上传与拷贝中位耗时为 51.42 和 3.16 毫秒。">
 </picture>
 
-**UE 方向光**　几个着色器分支最终走到同一处，翻译器却为它们生成了庞大的状态机。[合并这些分支](https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/84)后，保留延迟渲染和动态阴影，小型 Start 关卡从 **1.76 升至 92.075 FPS**。固定机位，修复前每轮约 5 秒，修复后约 60 秒。大型工程仍需单独测量。[实验过程](UnrealEngine-NVIDIA-macOS/rendering.md) · [帧间隔数据](UnrealEngine-NVIDIA-macOS/measurements.csv)
+**UE 方向光**　几个着色器分支最终走到同一处，翻译器却为它们生成了庞大的状态机。[合并这些分支](https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/84)后，保留延迟渲染和动态阴影，小型 Start 关卡从 **1.76 升至 92.075 FPS**。固定机位，修复前每轮约 5 秒，修复后约 60 秒。大型工程仍需单独测量。[实验过程](UnrealEngine-NVIDIA-macOS/rendering.md) · [各轮汇总](UnrealEngine-NVIDIA-macOS/measurements.csv)
 
 **大图上传**　最后一行有 812 字节超出整页导入范围，原路径会复制整张图。改成只中转末行后，4267 × 2439 的单图更新从 **51.42 降至 3.16 ms**。更大的 4352 × 2448 对照图只从 3.67 变到 3.66 ms。每版取 16 个非首帧更新样本的中位数。[288 帧实验](macOS-NVIDIA-GPU-Lab/upload/) · [分组数据](macOS-NVIDIA-GPU-Lab/upload/summary.csv)
 
 > **上传快了，微信开图还会卡吗？** 在 RC25 的 6 次开图中，仍然每次都记录到一次至少 10 ms 的等待。上图测的是独立进程里的合成图上传与拷贝，微信窗口出现、动画和 GPU 等待需要分别测量。[查看微信、预览与快速查看的同尺寸对照](macOS-NVIDIA-GPU-Lab/presentation.md)
 
 ## 研究目录
+
+先看 [40 项兼容性清单](COMPATIBILITY.md)，按功能查可用条件与未解决问题。想在自己的机器上复核结果，可按[复现指南](nvidia-macos-driver-nvk/REPRODUCE.md)从离线数据检查开始，再按条件编译和测试。
 
 | 方向 | 从这里开始 |
 | --- | --- |
@@ -54,10 +58,10 @@
 | --- | --- |
 | 16–18 日 | **初期适配**　先分开测 Metal、WebGL 和虚拟机。HiDPI 下指针大小修好后，右下角点击仍错位，继续核对[硬件视口与坐标换算](ThinkStation-P360-Hackintosh/display.md)。 |
 | 19 日 | **RC3–9**　检查 GPU 尚在使用的内存何时才能释放。测试解码池时发现并发画面损坏和打开失败后资源泄漏，后来在[视频库原版](macOS-NVIDIA-GPU-Lab/video/)复现。 |
-| 21 日 | **RC10–14**　单个大型着色器冷编译从 31.49 秒缩至 3.71 秒。[独立的 NIR 测试](macOS-NVIDIA-GPU-Lab/compiler.md)中，长序列加快，短序列反而变慢。模拟器黑色壁纸的原因仍未确认。 |
+| 21 日 | **RC10–14**　[同一大型着色器](macOS-NVIDIA-GPU-Lab/simulator/)的基础管线和 8×8×1 变体一起冷编译，三轮合计耗时的中位数从 31.49 秒缩至 3.71 秒。[独立的 NIR 测试](macOS-NVIDIA-GPU-Lab/compiler.md)中，长序列加快，短序列反而变慢。模拟器黑色壁纸的原因仍未确认。 |
 | 22 日 | **RC15–18**　4352 × 2448 半浮点图像每行额外填充 256 字节，5 次[读回对照](macOS-NVIDIA-GPU-Lab/history.md)的中位耗时从 312.20 降至 5.07 ms。这项结果只覆盖该布局。 |
 | 23–25 日 | **RC19–25**　从着色器、窗口缩放追到图像上传。早期组合一次对照为 55.56 → 2.28 ms。首页图表采用后来[单独移植的末行补丁](https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/92)的多轮中位数。 |
-| 28 日 | **组合验证**　4 个显卡补丁按 24 种顺序合并，最终源码树一致。2 个视频补丁联合测试，[304 帧](macOS-NVIDIA-GPU-Lab/video/pair-20261228.csv)与参考输出一致。 |
+| 28 日 | **组合验证**　4 个显卡补丁按 24 种顺序合并，最终源码树一致。GPU 联合测试沿用原有 NVK 库，未启用 #93 的可选优化。2 个视频补丁联合测试，[304 帧](macOS-NVIDIA-GPU-Lab/video/pair-20261228.csv)与参考输出一致。 |
 
 </details>
 
