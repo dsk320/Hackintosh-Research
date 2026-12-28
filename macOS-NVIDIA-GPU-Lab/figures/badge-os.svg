@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="32" viewBox="0 0 144 32" role="img" aria-labelledby="title desc">
+<title id="title">macOS 15.8.4</title>
+<desc id="desc">测试环境</desc>
+<rect x=".6" y=".6" width="142.8" height="30.8" rx="7" fill="#112638" stroke="#365068" stroke-width="1.2"/>
+<g transform="translate(10 6.5) scale(.79)" fill="none" stroke="#c7b4ff" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="21" height="18" rx="3"/><path d="M2 8H22M5 5.5H5.1M8 5.5H8.1M6 12L9 14.5L6 17M12 17H17"/></g>
+<text x="87.5" y="21" text-anchor="middle" font-family="Arial, Helvetica, 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Noto Sans CJK SC', sans-serif" font-weight="bold" font-size="14" fill="#ecf5ff">macOS 15.8.4</text>
+</svg>

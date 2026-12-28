@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1232" height="243" viewBox="0 0 1232 243" role="img" aria-labelledby="title desc">
+<title id="title">2026 年 12 月的研究时间线</title>
+<desc id="desc">12.16–18 初期适配 RC2 → 12.19 资源释放 RC3–9 → 12.21 模拟器 RC10–14 → 12.22 桌面合成 RC15–18 → 12.23–25 图片预览 RC19–25 → 12.28 组合验证 6 PRs</desc>
+<defs>
+  <linearGradient id="trail" x2="1" y2="0"><stop stop-color="#87c6fb"/><stop offset="1" stop-color="#5bf2c0"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="1230" height="241" fill="#0e2032" stroke="#2e465b" stroke-width="2" rx="18"/>
+<g font-family="Arial, Helvetica, 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Noto Sans CJK SC', sans-serif" text-anchor="middle">
+<rect x="111" y="95" width="1010" height="3" fill="url(#trail)"/>
+  <g transform="translate(111 96.5)">
+    <circle r="35" fill="#0e2032"/>
+    <circle r="30" fill="#173549" stroke="#88c8ff" stroke-width="2.5"/>
+    <g transform="scale(1.38) translate(-12 -12)" stroke="#88c8ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="2" y="5" width="20" height="13" rx="2"/><circle cx="8" cy="11.5" r="3.5"/><circle cx="16" cy="11.5" r="3.5"/><path d="M6 18V21H14V18M2 2V20"/></g>
+    <text y="-53" font-size="23" fill="#c8dceb" font-weight="700">12.16–18</text>
+    <text y="79" font-size="28" fill="#f2f7ff" font-weight="700">初期适配</text>
+    <text y="117" font-size="22" fill="#88c8ff" font-weight="700">RC2</text>
+  </g>
+  <g transform="translate(313 96.5)">
+    <circle r="35" fill="#0e2032"/>
+    <circle r="30" fill="#173549" stroke="#74d0f6" stroke-width="2.5"/>
+    <g transform="scale(1.38) translate(-12 -12)" stroke="#74d0f6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8H16V16H8ZM8 1V4M12 1V4M16 1V4M8 20V23M12 20V23M16 20V23M1 8H4M1 12H4M1 16H4M20 8H23M20 12H23M20 16H23"/></g>
+    <text y="-53" font-size="23" fill="#c8dceb" font-weight="700">12.19</text>
+    <text y="79" font-size="28" fill="#f2f7ff" font-weight="700">资源释放</text>
+    <text y="117" font-size="22" fill="#74d0f6" font-weight="700">RC3–9</text>
+  </g>
+  <g transform="translate(515 96.5)">
+    <circle r="35" fill="#0e2032"/>
+    <circle r="30" fill="#173549" stroke="#66dce5" stroke-width="2.5"/>
+    <g transform="scale(1.38) translate(-12 -12)" stroke="#66dce5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="5" y="1" width="14" height="22" rx="3"/><path d="M10 4H14M10 20H14M8 11L11 14L16 9"/></g>
+    <text y="-53" font-size="23" fill="#c8dceb" font-weight="700">12.21</text>
+    <text y="79" font-size="28" fill="#f2f7ff" font-weight="700">模拟器</text>
+    <text y="117" font-size="22" fill="#66dce5" font-weight="700">RC10–14</text>
+  </g>
+  <g transform="translate(717 96.5)">
+    <circle r="35" fill="#0e2032"/>
+    <circle r="30" fill="#173549" stroke="#60e3da" stroke-width="2.5"/>
+    <g transform="scale(1.38) translate(-12 -12)" stroke="#60e3da" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="2" y="3" width="16" height="12" rx="2"/><path d="M2 7H18M7 15V19A2 2 0 0 0 9 21H20A2 2 0 0 0 22 19V10A2 2 0 0 0 20 8H18"/></g>
+    <text y="-53" font-size="23" fill="#c8dceb" font-weight="700">12.22</text>
+    <text y="79" font-size="28" fill="#f2f7ff" font-weight="700">桌面合成</text>
+    <text y="117" font-size="22" fill="#60e3da" font-weight="700">RC15–18</text>
+  </g>
+  <g transform="translate(919 96.5)">
+    <circle r="35" fill="#0e2032"/>
+    <circle r="30" fill="#173549" stroke="#62e9c9" stroke-width="2.5"/>
+    <g transform="scale(1.38) translate(-12 -12)" stroke="#62e9c9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="8" cy="9" r="2"/><path d="M3 18L8 13L12 17L17 11L22 16"/></g>
+    <text y="-53" font-size="23" fill="#c8dceb" font-weight="700">12.23–25</text>
+    <text y="79" font-size="28" fill="#f2f7ff" font-weight="700">图片预览</text>
+    <text y="117" font-size="22" fill="#62e9c9" font-weight="700">RC19–25</text>
+  </g>
+  <g transform="translate(1121 96.5)">
+    <circle r="35" fill="#0e2032"/>
+    <circle r="30" fill="#173549" stroke="#62efbe" stroke-width="2.5"/>
+    <g transform="scale(1.38) translate(-12 -12)" stroke="#62efbe" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 1L21 5V11C21 16 18 20 12 23C6 20 3 16 3 11V5ZM7.8 11L11 14.4L16.6 8.5"/></g>
+    <text y="-53" font-size="23" fill="#c8dceb" font-weight="700">12.28</text>
+    <text y="79" font-size="28" fill="#f2f7ff" font-weight="700">组合验证</text>
+    <text y="117" font-size="22" fill="#62efbe" font-weight="700">6 PRs</text>
+  </g>
+</g>
+</svg>

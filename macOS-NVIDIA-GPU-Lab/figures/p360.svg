@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="398" viewBox="0 0 1440 398" role="img" aria-labelledby="title desc">
+<title id="title">Hackintosh Research</title>
+<desc id="desc">ThinkStation P360 上的 macOS 研究。右侧是手绘三风扇显卡和电路走线示意。</desc>
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2=".6">
+    <stop stop-color="#0c1525"/><stop offset=".6" stop-color="#0c1e30"/><stop offset="1" stop-color="#092636"/>
+  </linearGradient>
+  <radialGradient id="haze"><stop stop-color="#28cbb1" stop-opacity=".31"/><stop offset="1" stop-color="#28cbb1" stop-opacity="0"/></radialGradient>
+  <linearGradient id="letter" x2="1" y2=".12"><stop stop-color="#60eed0"/><stop offset="1" stop-color="#6dcdf8"/></linearGradient>
+  <linearGradient id="metal" x2=".33" y2="1">
+    <stop stop-color="#65869c"/><stop offset=".18" stop-color="#274960"/><stop offset=".46" stop-color="#182f42"/><stop offset=".8" stop-color="#18364a"/><stop offset="1" stop-color="#52788c"/>
+  </linearGradient>
+  <linearGradient id="rim" x2=".12" y2="1">
+    <stop stop-color="#bafeef"/><stop offset=".26" stop-color="#4e969f"/><stop offset=".7" stop-color="#16364d"/><stop offset="1" stop-color="#63e6d2"/>
+  </linearGradient>
+  <linearGradient id="fin" x2="1" y2=".4"><stop stop-color="#192d42"/><stop offset=".55" stop-color="#42687a"/><stop offset="1" stop-color="#97e8e0"/></linearGradient>
+  <linearGradient id="cap" x2=".97" y2=".2"><stop stop-color="#375265"/><stop offset=".48" stop-color="#1e354d"/><stop offset="1" stop-color="#101f35"/></linearGradient>
+  <linearGradient id="pcb" x2="1" y2=".1"><stop stop-color="#0b4b52"/><stop offset=".5" stop-color="#167975"/><stop offset="1" stop-color="#0e484e"/></linearGradient>
+  <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="1.5" cy="1.5" r="1.2" fill="#a4d6de" opacity=".28"/>
+  </pattern>
+  <pattern id="fins" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="skewX(22)">
+    <path d="M0 0V6" stroke="#5994aa" stroke-width="3"/>
+  </pattern>
+  <pattern id="gold" width="5" height="21" patternUnits="userSpaceOnUse">
+    <path d="M0 0H4V21H0Z" fill="#ffc179"/>
+  </pattern>
+  <clipPath id="frame"><rect width="1440" height="398" rx="24"/></clipPath>
+  <path id="cross" d="M-7 0H7M0 -7V7" stroke="#81e1dc" stroke-width="1.6"/>
+  <g id="screw"><circle r="5" fill="#061421" stroke="#789cac"/><path d="M-2 2L2 -2" stroke="#94aec0" stroke-width="1.6"/></g>
+  <g id="rotor">
+    <path d="M-17 -19C-8 -34 -17 -57 -36 -74Q-20 -84 0 -82Q26 -56 11 -24Z" fill="url(#fin)" stroke="#0c2333" stroke-width="1"/>
+    <path d="M-35 -73Q-17 -83 0 -81Q15 -64 15 -43" fill="none" stroke="#95e2dc" stroke-width="1.25"/>
+    <path d="M-25 -73Q-4 -50 -8 -29M-20 -74Q2 -50 -3 -30" fill="none" stroke="#102132" opacity=".5"/>
+  </g>
+  <g id="fan">
+    <circle r="95" fill="#091620" stroke="url(#rim)" stroke-width="3"/>
+    <circle r="89.5" fill="#0b1829" stroke="#41697c" stroke-width="1.6"/>
+    <circle r="87" fill="none" stroke="#76eada" stroke-width="1.75" stroke-dasharray="95 42 42 94.32"/>
+    <circle r="84" fill="#060e1a" stroke="#0e384b" stroke-width="2"/>
+<use xlink:href="#rotor" transform="rotate(0)"/>
+<use xlink:href="#rotor" transform="rotate(27.6923)"/>
+<use xlink:href="#rotor" transform="rotate(55.3846)"/>
+<use xlink:href="#rotor" transform="rotate(83.0769)"/>
+<use xlink:href="#rotor" transform="rotate(110.769)"/>
+<use xlink:href="#rotor" transform="rotate(138.462)"/>
+<use xlink:href="#rotor" transform="rotate(166.154)"/>
+<use xlink:href="#rotor" transform="rotate(193.846)"/>
+<use xlink:href="#rotor" transform="rotate(221.538)"/>
+<use xlink:href="#rotor" transform="rotate(249.231)"/>
+<use xlink:href="#rotor" transform="rotate(276.923)"/>
+<use xlink:href="#rotor" transform="rotate(304.615)"/>
+<use xlink:href="#rotor" transform="rotate(332.308)"/>
+    <circle r="30" fill="#091925" stroke="#061522" stroke-width="3"/>
+    <circle r="27" fill="url(#cap)" stroke="url(#rim)" stroke-width="2"/>
+    <circle r="22.5" fill="none" stroke="#7bcacb" stroke-opacity=".34"/>
+    <path d="M-12 5L-6 -7H0L-6 5ZM-3 5L3 -7H9L3 5ZM6 5L12 -7H15L9 5Z" fill="#85f6d7"/>
+  </g>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="1440" height="398" fill="url(#paper)"/>
+<rect x="460" width="980" height="398" fill="url(#grid)" opacity=".44"/>
+<ellipse cx="1090" cy="176" rx="596" ry="370" fill="url(#haze)"/>
+<g fill="none" stroke="#42888f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M660 143h44l58 -58h105l44 -44h92" opacity="0.25"/>
+<circle cx="657" cy="143" r="3" fill="#132d39"/>
+<path d="M676 131h44l58 -58h105l44 -44h92" opacity="0.33"/>
+<circle cx="673" cy="131" r="3" fill="#132d39"/>
+<path d="M692 119h44l58 -58h105l44 -44h92" opacity="0.41"/>
+<circle cx="689" cy="119" r="3" fill="#132d39"/>
+<path d="M708 107h44l58 -58h105l44 -44h92" opacity="0.49"/>
+<circle cx="705" cy="107" r="3" fill="#132d39"/>
+<path d="M724 95h44l58 -58h105l44 -44h92" opacity="0.57"/>
+<circle cx="721" cy="95" r="3" fill="#132d39"/>
+<path d="M740 83h44l58 -58h105l44 -44h92" opacity="0.65"/>
+<circle cx="737" cy="83" r="3" fill="#132d39"/>
+<path d="M756 71h44l58 -58h105l44 -44h92" opacity="0.73"/>
+<circle cx="753" cy="71" r="3" fill="#132d39"/>
+<path d="M1015 471l82 -82h68l102 -102h220" opacity=".6"/>
+<circle cx="1166" cy="389" r="3.5" fill="#0c2432"/>
+<path d="M1033 459l82 -82h68l102 -102h220" opacity=".6"/>
+<circle cx="1184" cy="377" r="3.5" fill="#0c2432"/>
+<path d="M1051 447l82 -82h68l102 -102h220" opacity=".6"/>
+<circle cx="1202" cy="365" r="3.5" fill="#0c2432"/>
+<path d="M1069 435l82 -82h68l102 -102h220" opacity=".6"/>
+<circle cx="1220" cy="353" r="3.5" fill="#0c2432"/>
+<path d="M1087 423l82 -82h68l102 -102h220" opacity=".6"/>
+<circle cx="1238" cy="341" r="3.5" fill="#0c2432"/>
+<path d="M1105 411l82 -82h68l102 -102h220" opacity=".6"/>
+<circle cx="1256" cy="329" r="3.5" fill="#0c2432"/>
+<path d="M1123 399l82 -82h68l102 -102h220" opacity=".6"/>
+<circle cx="1274" cy="317" r="3.5" fill="#0c2432"/>
+<path d="M533 333h61l68 -68h100M559 349h55l68 -68h80M656 402l101 -101h71" opacity=".59"/>
+<path d="M1285 62h78l42 -42h40M1301 76h73l46 -46h38M1340 178h49l31 -31h50" opacity=".8"/>
+</g>
+<g fill="#6fe0c7"><circle cx="559" cy="349" r="3.6"/><circle cx="1389" cy="178" r="3.5"/></g>
+<g opacity=".77"><use xlink:href="#cross" x="701" y="43"/><use xlink:href="#cross" x="1380" y="339"/><use xlink:href="#cross" x="610" y="226"/></g>
+<!-- GPU front, bracket and connector. Local geometry is in board coordinates. -->
+<g transform="matrix(.969 -.146 .174 .91 709 146)">
+  <path d="M-33 -15H602L666 26V230L637 259H17L-30 230Z" fill="#051320" opacity=".52" transform="translate(8 12)"/>
+  <path d="M-21 -12L-6 -20H610L635 -1V215L621 231H313V240H281L273 232H252V255H92V245H83V255H36V233H-19Z" fill="url(#pcb)" stroke="#7ccebf" stroke-width="2"/>
+  <path d="M37 236H82V254H37ZM93 236H250V254H93Z" fill="#8b541d"/>
+  <path d="M37 236H82V254H37ZM93 236H250V254H93Z" fill="url(#gold)"/>
+  <path d="M0 210H631L645 192V216L628 230H5Z" fill="#0a1a28" stroke="#7191a1" stroke-width="1.6"/>
+  <path d="M8 216H612V227H8Z" fill="url(#fins)"/>
+  <!-- Silver backplate -->
+  <path d="M-52 -41H-8L-4 234L-24 245V223H-41V-24H-65Z" fill="url(#metal)" stroke="#92b0be" stroke-width="2.25"/>
+  <path d="M-41 -24L-8 -17V232L-41 210Z" fill="#142e41" stroke="#91afbe"/>
+  <path d="M-65 -24H-42L-29 -40M-41 212V-24" fill="none" stroke="#c1d7df" stroke-width="2.4"/>
+<path d="M-36 1l12 3v32l-12 -3Z" fill="#08131d" stroke="#7c9aa7" stroke-width="1.6"/>
+<path d="M-31 7v20" stroke="#edb479" stroke-width="2"/>
+<path d="M-36 49l12 3v32l-12 -3Z" fill="#08131d" stroke="#7c9aa7" stroke-width="1.6"/>
+<path d="M-31 55v20" stroke="#edb479" stroke-width="2"/>
+<path d="M-36 97l12 3v32l-12 -3Z" fill="#08131d" stroke="#7c9aa7" stroke-width="1.6"/>
+<path d="M-31 103v20" stroke="#edb479" stroke-width="2"/>
+<path d="M-36 145l12 3v32l-12 -3Z" fill="#08131d" stroke="#7c9aa7" stroke-width="1.6"/>
+<path d="M-31 151v20" stroke="#edb479" stroke-width="2"/>
+  <path d="M-14 -19L13 -39H571L614 -31L643 0H-7Z" fill="#132133" stroke="#85a9b8" stroke-width="2"/>
+  <path d="M16 -33H167V-8H-11ZM403 -33H571L600 -8H403Z" fill="url(#fins)"/>
+  <path d="M5 -5L27 -29H567L604 -6" fill="none" stroke="#85ffe4" stroke-width="2" opacity=".67"/>
+  <path d="M167 -39H422L408 -10H184Z" fill="#1f394d" stroke="#648c9d" stroke-width="1.5"/>
+  <text x="293" y="-17" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="21" letter-spacing="3" text-anchor="middle" fill="#d9ffff">RTX 3080</text>
+  <path d="M-12 2L6 -12H611L643 8L656 34V186L636 214L619 221H8L-12 204Z" fill="url(#metal)" stroke="#88b8c9" stroke-width="2.6"/>
+  <path d="M-3 11L13 -4H182L226 36L268 -4H399L435 33L472 -4H609L643 22V181L620 210H457L434 184L410 210H250L215 182L180 210H10L-3 192Z" fill="#112738" stroke="#456477" stroke-width="1.5"/>
+  <path d="M-10 46L36 0H162L209 43M243 25L268 -3H377L430 44M473 0H607L644 36M7 153L62 209H162L211 160M257 193L276 209H398L431 169M489 209H610L640 177" fill="none" stroke="#74b0bf" stroke-width="3"/>
+  <path d="M167 -9L220 37L279 -9H301L221 89L142 -9ZM384 -9L433 36L483 -9H506L433 85L358 -9Z" fill="#355669" stroke="#7099a9" stroke-width="1.3"/>
+  <path d="M145 219L222 126L297 219H270L222 176L169 219ZM364 219L433 128L508 219H481L433 174L386 219Z" fill="#254357" stroke="#547c92" stroke-width="1.5"/>
+  <path d="M178 0L220 37L262 0M390 0L433 37L475 0M179 211L222 175L262 211M397 206L433 174L473 211" fill="none" stroke="#68f6d1" stroke-width="3"/>
+  <use xlink:href="#fan" x="111" y="105"/>
+  <use xlink:href="#fan" x="327" y="105"/>
+  <use xlink:href="#fan" x="541" y="105"/>
+  <path d="M-11 8V193M654 42V166M50 -10H144M504 219H594" fill="none" stroke="#91f7df" stroke-width="3"/>
+  <use xlink:href="#screw" x="8" y="10"/>
+  <use xlink:href="#screw" x="8" y="195"/>
+  <use xlink:href="#screw" x="219" y="54"/>
+  <use xlink:href="#screw" x="220" y="157"/>
+  <use xlink:href="#screw" x="433" y="53"/>
+  <use xlink:href="#screw" x="433" y="158"/>
+  <use xlink:href="#screw" x="628" y="16"/>
+  <use xlink:href="#screw" x="630" y="194"/>
+</g>
+<!-- Lettering -->
+<g font-family="Arial, Helvetica, sans-serif">
+  <path d="M72 79L84 54H94L82 79ZM88 79L100 54H110L98 79ZM104 79L116 54H126L114 79Z" fill="#68ecd0"/>
+  <text x="145" y="75" font-size="22" letter-spacing="3.25" font-weight="700" fill="#b2cdde">DSK320  /  THINKSTATION P360</text>
+  <text x="66" y="200" font-size="108" letter-spacing="-4" font-weight="700" fill="#f2f8fe" textLength="542" lengthAdjust="spacingAndGlyphs">Hackintosh</text>
+  <text x="66" y="311" font-size="108" letter-spacing="-4" font-weight="700" fill="url(#letter)" textLength="458" lengthAdjust="spacingAndGlyphs">Research</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="141" height="32" viewBox="0 0 141 32" role="img" aria-labelledby="title desc">
+<title id="title">QHD · 100 Hz</title>
+<desc id="desc">测试环境</desc>
+<rect x=".6" y=".6" width="139.8" height="30.8" rx="7" fill="#112638" stroke="#365068" stroke-width="1.2"/>
+<g transform="translate(10 6.5) scale(.79)" fill="none" stroke="#85dff4" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3.5" width="21" height="14" rx="2"/><path d="M12 18V21M7 21H17M5 12H8L10.5 8L13.5 14L16 10H19"/></g>
+<text x="86.0" y="21" text-anchor="middle" font-family="Arial, Helvetica, 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Noto Sans CJK SC', sans-serif" font-weight="bold" font-size="14" fill="#ecf5ff">QHD · 100 Hz</text>
+</svg>
