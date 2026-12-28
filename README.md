@@ -9,7 +9,7 @@
 | [UnrealEngine-NVIDIA-macOS](UnrealEngine-NVIDIA-macOS/) | [方向光性能与纹理绑定](UnrealEngine-NVIDIA-macOS/rendering.md)、[Intel 版启动崩溃记录](UnrealEngine-NVIDIA-macOS/startup.md)、启动与计时工具 |
 | [nvidia-macos-driver-nvk](nvidia-macos-driver-nvk/) | [dsk320 的独立 GitHub Fork](https://github.com/dsk320/nvidia-macos-driver-nvk)、补丁分支及上游审阅记录 |
 
-[12 月 28 日跟进 · 两次 GitHub 检查取消后，如何本地复测 #90 和 #92](nvidia-macos-driver-nvk/host-20261228.md)
+[12 月 28 日 · 六个补丁的组合验证和第三轮 CI 结果](nvidia-macos-driver-nvk/integration-20261228.md) · [#90 和 #92 单独复测](nvidia-macos-driver-nvk/host-20261228.md)
 
 ## 最值得复查的结果
 

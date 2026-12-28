@@ -1,0 +1,22 @@
+case_id,mode,codec,depth,dimensions,frames_checked,sample_differences,fd_budget,expected_failed_opens,observed_status,fd_after_each_failure,fd_expected,result
+1,pair,AV1,8,384x256 + 1920x1080,16,0,,0,,,,PASS
+2,pair,AV1,8,384x256 + 1920x1080,16,0,,0,,,,PASS
+3,pair,AV1,8,384x256 + 1920x1080,16,0,,0,,,,PASS
+4,pair,AV1,8,384x256 + 1920x1080,16,0,,0,,,,PASS
+5,pair,AV1,8,384x256 + 1920x1080,16,0,,0,,,,PASS
+6,pair,AV1,8,384x256 + 1920x1080,16,0,,0,,,,PASS
+7,pair,AV1,8,384x256 + 1920x1080,16,0,,0,,,,PASS
+8,pair,AV1,8,384x256 + 1920x1080,16,0,,0,,,,PASS
+9,pair,AV1,10,640x360 + 1920x1080,16,0,,0,,,,PASS
+10,pair,AV1,10,640x360 + 1920x1080,16,0,,0,,,,PASS
+11,pair,AV1,10,640x360 + 1920x1080,16,0,,0,,,,PASS
+12,pair,AV1,10,640x360 + 1920x1080,16,0,,0,,,,PASS
+13,pair,AV1,10,640x360 + 1920x1080,16,0,,0,,,,PASS
+14,pair,AV1,10,640x360 + 1920x1080,16,0,,0,,,,PASS
+15,pair,AV1,10,640x360 + 1920x1080,16,0,,0,,,,PASS
+16,pair,AV1,10,640x360 + 1920x1080,16,0,,0,,,,PASS
+17,av1,AV1,8,384x256,8,0,7,3,-12911,10,10,PASS
+18,av1,AV1,8,384x256,8,0,29,3,-12911,10,10,PASS
+19,vp9,VP9,8,384x256,8,0,7,3,-12911,10,10,PASS
+20,vp9,VP9,8,384x256,8,0,29,3,-12911,10,10,PASS
+21,grow,VP9,8,384x256 + 1920x1080,16,0,17,1,-12911,10,10,PASS

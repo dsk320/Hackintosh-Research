@@ -4,7 +4,7 @@
 
 本目录提供 [Objective-C 探针](decode-check.m) 和 [合成视频验证脚本](verify.sh)。基线为 [mickys/nvenc 90d1d6a](https://github.com/mickys/nvenc/tree/90d1d6a291fac6e7bccd5689b5a04971fe46d214)，实测环境是 macOS 15.8.4、Intel x86_64、RTX 3080 GA10x、Apple Clang 17、SDK 26.2、FFmpeg 7.1。代码与文档使用 Codex 辅助编写。
 
-对应提交为 [#5 初始化失败清理](https://github.com/mickys/nvenc/pull/5) 和 [#6 会话隔离](https://github.com/mickys/nvenc/pull/6)。两项可以分别验证。
+对应提交为 [#5 初始化失败清理](https://github.com/mickys/nvenc/pull/5) 和 [#6 会话隔离](https://github.com/mickys/nvenc/pull/6)。两项可以分别验证。12 月 28 日又在同一份构建中测试了两项改动，见[组合结果](../../nvidia-macos-driver-nvk/integration-20261228.md)和 [21 组明细](pair-20261228.csv)。
 
 ## 线索与归属
 

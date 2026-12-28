@@ -4,7 +4,7 @@
 
 **从 PR 看代码，从时间线看实机经历。** 同一天的本地版可能含有多个第三方移植、调试代码和未提交实验。下面只跟踪 dsk320 提交的独立改动。状态截取于 2026-12-25，后续审阅与修订以 PR 链接为准。
 
-[12 月 28 日的 GitHub 状态与本机复测](host-20261228.md) · [56 项翻译用例对照](rust-90.csv) · [复测工具](host_replay.py)
+[六项投稿的组合验证与 GitHub 第三轮结果](integration-20261228.md) · [单项复测](host-20261228.md) · [56 项翻译用例对照](rust-90.csv) · [复测工具](host_replay.py)
 
 ## 如何取到正确版本
 
@@ -37,7 +37,7 @@ git -C nvidia-macos-driver-nvk/fork worktree add --detach ../review-92 3e665f629
 | 上游 PR | Fork 来源分支 | 验证和保留问题 |
 | --- | --- | --- |
 | [HighDelay #90](https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/90) | [间接采样与只写指针](https://github.com/dsk320/nvidia-macos-driver-nvk/tree/fix/indirect-opaque-dead-stores) | 5 项新回归均通过，相邻测试仍有 1 项基线同样失败。[说明](../macOS-NVIDIA-GPU-Lab/compiler.md) |
-| [HighDelay #91](https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/91) | [计算着色器 sRGB 视图](https://github.com/dsk320/nvidia-macos-driver-nvk/tree/fix/compute-srgb-views) | 直接调度 46 例，52,224 个像素。间接调度仍待验证。[纹理实验](../macOS-NVIDIA-GPU-Lab/simulator/) |
+| [HighDelay #91](https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/91) | [计算着色器 sRGB 视图](https://github.com/dsk320/nvidia-macos-driver-nvk/tree/fix/compute-srgb-views) | 直接调度 46 例，52,224 个像素。[后续补测了间接调度](integration-20261228.md)。[纹理实验](../macOS-NVIDIA-GPU-Lab/simulator/) |
 | [HighDelay #92](https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/92) | [只中转末行](https://github.com/dsk320/nvidia-macos-driver-nvk/tree/perf/partial-page-last-row) | 288 帧像素对照。主机页租约的 3 项既有静态失败在两端相同。[数据](../macOS-NVIDIA-GPU-Lab/upload/) |
 | [HighDelay #93](https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/93) | [限制 NIR 长写入链的扫描](https://github.com/dsk320/nvidia-macos-driver-nvk/tree/perf/nir-store-chains) | 通过现有构建选项供试用。大样本改善，短样本可变慢。[CPU 计时](../macOS-NVIDIA-GPU-Lab/compiler.md) |
 | [mickys/nvenc #5](https://github.com/mickys/nvenc/pull/5) | [AV1 和 VP9 部分初始化清理](https://github.com/dsk320/nvenc/tree/fix/partial-decoder-open) | 模拟资源不足后验证文件描述符回到初值。[回收测试](../macOS-NVIDIA-GPU-Lab/video/) |

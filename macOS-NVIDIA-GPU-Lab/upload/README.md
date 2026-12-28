@@ -4,7 +4,7 @@
 
 这里记录的是 Metal 合成图上传和拷贝实验。独立进程选择了驱动中的 WindowServer 分支，系统桌面和实际聊天应用均未参与计时。无法据此推算微信开图帧率或整机流畅度。
 
-[查看 288 帧数据](frames.csv) · [查看 18 组统计](summary.csv) · [查看复核脚本](verify.py)
+[查看 288 帧数据](frames.csv) · [查看 18 组统计](summary.csv) · [查看复核脚本](verify.py) · [组合版 72 帧核对和 sRGB 联合验证](../../nvidia-macos-driver-nvk/integration-20261228.md)
 
 [独立投稿 #92](https://github.com/HighDelay/nvidia-macos-driver-nvk/pull/92) · [该提交的页边界测试](https://github.com/dsk320/nvidia-macos-driver-nvk/blob/3e665f629714d59b2933a8ce83daf80aa9fd00a5/tools/test_surface_host_span.py)
 

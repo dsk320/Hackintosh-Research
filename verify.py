@@ -88,6 +88,47 @@ def check_rust_cases():
     check(len(target) == 5 and all(r["pr90"] == "ok" for r in target), "targeted regressions")
 
 
+def check_combined_uploads():
+    def load(name):
+        with (GPU / "upload" / name).open(encoding="utf-8", newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    def signatures(records):
+        fields = "width height bpp mixed pitch alloc frame update crc32".split()
+        return {tuple(row[key] for key in fields) for row in records}
+
+    combo = load("combo-20261228.csv")
+    archive = load("frames.csv")
+    check(len(combo) == len(signatures(combo)) == 72, "unique upload records")
+    for run_id in ("1", "2", "3", "4"):
+        reference = [row for row in archive if row["run"] == run_id]
+        check(len(reference) == 72 and signatures(combo) == signatures(reference),
+              f"upload results vs run {run_id}")
+    for row in combo:
+        pending = int(row["mixed"]) + (int(row["frame"]) % 4 != 3)
+        check(row["vram"] == "0" and int(row["pending"]) == pending, "host upload queue")
+    print("Matched 72 upload signatures against each of four archived runs")
+
+
+def check_video_pair():
+    with (GPU / "video" / "pair-20261228.csv").open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    check(sorted(int(r["case_id"]) for r in rows) == list(range(1, 22)), "video cases")
+    check(all(r["result"] == "PASS" and int(r["sample_differences"]) == 0 for r in rows),
+          "video comparison")
+    pairs = [r for r in rows if r["mode"] == "pair"]
+    recovery = [r for r in rows if r["mode"] != "pair"]
+    check(sorted(int(r["depth"]) for r in pairs) == [8]*8 + [10]*8, "paired depths")
+    check(all(r["codec"] == "AV1" and int(r["frames_checked"]) == 16 for r in pairs),
+          "paired video frames")
+    check(sum(int(r["frames_checked"]) for r in recovery) == 48, "recovery frames")
+    check(sum(int(r["expected_failed_opens"]) for r in recovery) == 13, "expected failures")
+    check(all(r["observed_status"] == "-12911" and
+              r["fd_after_each_failure"] == r["fd_expected"] == "10" for r in recovery),
+          "descriptor counts after induced failures")
+    print("Verified video pair summary for 21 cases and 304 frames")
+
+
 def run(directory, *argv):
     subprocess.run([sys.executable, "-B", *argv], cwd=directory, check=True)
 
@@ -99,6 +140,8 @@ if __name__ == "__main__":
     check_hardware_examples()
     check_reviews()
     check_rust_cases()
+    check_video_pair()
+    check_combined_uploads()
     run(GPU / "data", "recalculate.py")
     run(GPU / "simulator", "verify.py")
     run(GPU / "upload", "verify.py")
