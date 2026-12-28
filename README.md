@@ -3,9 +3,9 @@
 <p align="center">
   <a href="ThinkStation-P360-Hackintosh/"><img src="macOS-NVIDIA-GPU-Lab/figures/badge-cpu.svg" alt="Intel Core i9-12900K"></a>
   <a href="macOS-NVIDIA-GPU-Lab/"><img src="macOS-NVIDIA-GPU-Lab/figures/badge-gpu.svg" alt="GeForce RTX 3080"></a>
+  <a href="UnrealEngine-NVIDIA-macOS/"><img src="macOS-NVIDIA-GPU-Lab/figures/badge-ue.svg" alt="Unreal Engine 5.7.4"></a>
   <a href="ThinkStation-P360-Hackintosh/display.md"><img src="macOS-NVIDIA-GPU-Lab/figures/badge-display.svg" alt="2560 × 1440，100 Hz"></a>
   <a href="ThinkStation-P360-Hackintosh/storage.md"><img src="macOS-NVIDIA-GPU-Lab/figures/badge-os.svg" alt="Intel macOS 15.8.4"></a>
-  <a href="UnrealEngine-NVIDIA-macOS/"><img src="macOS-NVIDIA-GPU-Lab/figures/badge-ue.svg" alt="Unreal Engine 5.7.4"></a>
 </p>
 
 # ThinkStation P360 上的 macOS 研究
@@ -17,7 +17,7 @@
 ## 性能对比
 
 <picture>
-  <source media="(max-width: 720px)" srcset="macOS-NVIDIA-GPU-Lab/figures/results-mobile.svg">
+  <source media="(max-width: 1023px)" srcset="macOS-NVIDIA-GPU-Lab/figures/results-mobile.svg">
   <img width="100%" src="macOS-NVIDIA-GPU-Lab/figures/results.svg" alt="UE 方向光修复前后平均帧率为 1.76 和 92.075 FPS。BGRA8 单图上传与拷贝中位耗时为 51.42 和 3.16 毫秒。">
 </picture>
 
@@ -41,7 +41,7 @@
 2026 年 12 月，按研究阶段排列。RC 是这台机器上的实验编号，部分候选只做了隔离测试。
 
 <picture>
-  <source media="(max-width: 720px)" srcset="macOS-NVIDIA-GPU-Lab/figures/timeline-mobile.svg">
+  <source media="(max-width: 1023px)" srcset="macOS-NVIDIA-GPU-Lab/figures/timeline-mobile.svg">
   <img width="100%" src="macOS-NVIDIA-GPU-Lab/figures/timeline.svg" alt="12 月 16 至 18 日初期适配，19 日排查资源释放，21 日研究模拟器，22 日优化桌面合成，23 至 25 日跟踪图片预览，28 日联合验证六项投稿。">
 </picture>
 
