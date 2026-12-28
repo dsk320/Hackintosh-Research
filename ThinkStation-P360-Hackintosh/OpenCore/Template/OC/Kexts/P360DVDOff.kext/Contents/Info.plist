@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>local.p360.DVDOff</string>
+	<key>CFBundleName</key>
+	<string>P360DVDOff</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>OSBundleRequired</key>
+	<string>Root</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>P360-DVD-PRT5</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.kpi.iokit</string>
+			<key>IOClass</key>
+			<string>IOService</string>
+			<key>IOProviderClass</key>
+			<string>IOSCSIPeripheralDeviceNub</string>
+			<key>IOProbeScore</key>
+			<integer>1000</integer>
+			<key>Peripheral Device Type</key>
+			<integer>5</integer>
+			<key>Vendor Identification</key>
+			<string>PLDS</string>
+			<key>Product Identification</key>
+			<string>DVD-RW DA8AESH</string>
+			<key>Product Revision Level</key>
+			<string>XL6M</string>
+			<key>IOPropertyMatch</key>
+			<dict>
+				<key>Peripheral Device Type</key>
+				<integer>5</integer>
+				<key>Vendor Identification</key>
+				<string>PLDS</string>
+				<key>Product Identification</key>
+				<string>DVD-RW DA8AESH</string>
+				<key>Product Revision Level</key>
+				<string>XL6M</string>
+			</dict>
+			<key>IOParentMatch</key>
+			<dict>
+				<key>IOProviderClass</key>
+				<string>IOAHCISerialATAPI</string>
+				<key>IOPropertyMatch</key>
+				<dict>
+					<key>ATAPI</key>
+					<true/>
+					<key>Physical Interconnect</key>
+					<string>SATA</string>
+					<key>Physical Interconnect Location</key>
+					<string>Internal</string>
+				</dict>
+				<key>IOParentMatch</key>
+				<dict>
+					<key>IOProviderClass</key>
+					<string>AppleAHCIPort</string>
+					<key>IOPropertyMatch</key>
+					<dict>
+						<key>acpi-path</key>
+						<string>IOACPIPlane:/_SB/PC00@0/SAT0@170000/PRT5@5ffff</string>
+					</dict>
+				</dict>
+			</dict>
+			<key>P360DVDGuard</key>
+			<string>PLDS-PRT5-v1</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

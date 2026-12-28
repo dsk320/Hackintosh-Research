@@ -1,0 +1,7 @@
+Template/** -text
+Tools/** -text
+Notices/** -text
+*.cmd -text
+*.command text eol=lf
+*.py text eol=lf
+manifest.json text eol=lf

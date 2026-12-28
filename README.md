@@ -12,6 +12,8 @@
 
 # ThinkStation P360 上的 macOS 研究
 
+**P360 启动配置**　[下载脱敏 EFI 生成包](https://github.com/dsk320/Hackintosh-Research/releases/tag/p360-oc109-r1) · [分步安装与恢复](ThinkStation-P360-Hackintosh/OpenCore/README.md) · [硬件与 BIOS 核对](ThinkStation-P360-Hackintosh/OpenCore/HARDWARE.md)。先生成自己的身份，再用独立 U 盘验证。
+
 为什么开着方向光，虚幻编辑器就只剩不到 2 FPS？为什么一张尺寸更小的图，上传反而慢了十几倍？这里记录了在同一台 RTX 3080 工作站上，从复现问题、修改驱动到验证补丁的过程。
 
 [性能对比](#性能对比)　·　[研究目录](#研究目录)　·　[研究时间线](#研究时间线)　·　[复核数据](#复核数据)　·　[补丁与审阅](nvidia-macos-driver-nvk/)
@@ -80,5 +82,5 @@ python3 -B verify.py
 ## 发布范围和归属
 
 - 本仓库由 dsk320 整理，使用 Codex 协助编写工具、分析与撰写。感谢 [NullMoth](https://github.com/nullmoth/nvidia-macos-driver)、[HighDelay](https://github.com/HighDelay/nvidia-macos-driver-nvk) 及各原始提交者。移植、上游原作、本地修复和测量分开标注。
-- 这里保留研究资料和小型可复现实验。驱动改动通过各上游分支维护，各自沿用对应仓库许可。没有提供完整 EFI、系统驱动二进制、Apple 或 Epic 运行时、原始故障日志、应用缓存或用户图片。
+- 这里保留研究资料和小型可复现实验。驱动改动通过各上游分支维护，各自沿用对应仓库许可。P360 提供脱敏 EFI 模板、工具和固定版本组件清单。个人设备身份、系统卷驱动安装包、Apple 或 Epic 运行时、原始故障日志、应用缓存和用户图片均未收录。
 - 仅用自己的设备数据复核。公开问题时提供系统版本、显卡型号、分辨率、可复现步骤和汇总数值即可。请勿附上个人凭据、序列号、设备唯一标识或私有工程。

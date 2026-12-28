@@ -16,6 +16,8 @@ Why did enabling directional lighting bring Unreal Editor below 2 FPS? Why did t
 
 [GPU experiments](macOS-NVIDIA-GPU-Lab/) · [P360 hardware](ThinkStation-P360-Hackintosh/) · [Unreal Engine](UnrealEngine-NVIDIA-macOS/) · [Research timeline](macOS-NVIDIA-GPU-Lab/history.md) · [Patch index](nvidia-macos-driver-nvk/)
 
+**P360 boot configuration**　[Download the identity-free EFI kit](https://github.com/dsk320/Hackintosh-Research/releases/tag/p360-oc109-r1) · [Setup and recovery](ThinkStation-P360-Hackintosh/OpenCore/README.en.md). Generate a private set of identifiers before testing on independent USB media.
+
 ## Performance on this workstation
 
 <picture>
@@ -90,4 +92,4 @@ python3 -B macOS-NVIDIA-GPU-Lab/simulator/verify.py
 
 Maintained by [dsk320](https://github.com/dsk320) with Codex assistance for tools, analysis and writing. Thanks to [NullMoth](https://github.com/nullmoth/nvidia-macos-driver), [HighDelay](https://github.com/HighDelay/nvidia-macos-driver-nvk), [mickys](https://github.com/mickys/nvenc) and the original contributors. The linked projects retain their respective licenses.
 
-This archive contains measurements, research notes and small test programs. It excludes complete EFI configurations, driver binaries, Apple and Epic runtimes, raw crash logs, application caches and personal images. When reporting an issue, include the GPU model, OS version, display mode, steps to reproduce and summary measurements. Keep device identifiers, account information and private projects out of public reports.
+This archive contains measurements, research notes and small test programs. The P360 kit includes a sanitized EFI template, tools and pinned dependencies. Personal device identities, system driver installers, Apple and Epic runtimes, raw crash logs, application caches and personal images are excluded. When reporting an issue, include the GPU model, OS version, display mode, steps to reproduce and summary measurements. Keep device identifiers, account information and private projects out of public reports.

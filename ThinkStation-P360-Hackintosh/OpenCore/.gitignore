@@ -1,0 +1,6 @@
+/Local-P360/
+/Cache/
+/.p360-*/
+__pycache__/
+*.pyc
+.DS_Store

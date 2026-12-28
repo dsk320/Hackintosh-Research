@@ -1,5 +1,13 @@
 # P360 Tower 适配笔记
 
+## OpenCore 1.0.9 引导套件
+
+[下载 P360-OC109-R1](https://github.com/dsk320/Hackintosh-Research/releases/tag/p360-oc109-r1) · [安装、校验和恢复](OpenCore/README.md) · [硬件与 BIOS](OpenCore/HARDWARE.md) · [组件来源](OpenCore/CREDITS.md) · [English](OpenCore/README.en.md)
+
+本版保留 OCSTART 中所有驱动和补丁，生成后共 128 个 EFI 文件。先运行生成工具并核对结果，**不要直接复制 Template 到启动盘**。使用独立 U 盘测试，保留 Windows Boot Manager。整套配置会放宽部分系统安全限制，并针对 24 个逻辑处理器修改 ACPI。显卡系统驱动需要[另行安装](https://github.com/dsk320/nvidia-macos-driver-nvk/releases/tag/v3.4.1-dsk-rc25)。
+
+## 实机记录
+
 这台机器需要同时保留独立 Windows 引导、macOS 和 Parallels 使用同一实体 Windows 的能力。最难的部分是区分“macOS 如何识别设备”和“硬件本身发生了什么变化”。
 
 | 日期 | 遇到的现象 | 选择与状态 |
